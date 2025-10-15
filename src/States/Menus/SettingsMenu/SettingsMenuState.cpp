@@ -17,7 +17,7 @@ SettingsMenuState::SettingsMenuState(std::shared_ptr<MenuContext>& menuContext)
 
     StateManager* states = context->stateManager;
 
-    if (!save.confirmFile("data/settings/settings.data"))
+    if (!saveHandler.confirmFile("data/settings/settings.data"))
     {
         std::cout << "ERROR: FILE IS SUS! Creating default values...\n";
         settings.forward = sf::Keyboard::W;
@@ -27,7 +27,7 @@ SettingsMenuState::SettingsMenuState(std::shared_ptr<MenuContext>& menuContext)
     }
     else
     {
-        save.read(reinterpret_cast<char*>(&settings), sizeof(GameSettings), SaveDataType::SETTINGS);
+        saveHandler.read(reinterpret_cast<char*>(&settings), sizeof(GameSettings), SaveDataType::SETTINGS);
     }
 
     std::cout << "forward: " << settings.forward << "\n"
@@ -45,7 +45,7 @@ SettingsMenuState::SettingsMenuState(std::shared_ptr<MenuContext>& menuContext)
         "up: ",
         context->font,
         [this]() {
-            settings.forward = ui.getKey();
+            settings.forward = ui.getKeyPressed();
         },
         ui.sfKeyToChar(settings.forward))
     );
@@ -59,7 +59,7 @@ SettingsMenuState::SettingsMenuState(std::shared_ptr<MenuContext>& menuContext)
             "Left: ",
             context->font,
             [this]() {
-                settings.left = ui.getKey();
+                settings.left = ui.getKeyPressed();
             },
             ui.sfKeyToChar(settings.left)
         )
@@ -74,7 +74,7 @@ SettingsMenuState::SettingsMenuState(std::shared_ptr<MenuContext>& menuContext)
             "right: ",
             context->font,
             [this]() {
-                settings.right = ui.getKey();
+                settings.right = ui.getKeyPressed();
             },
             ui.sfKeyToChar(settings.right)
         )
@@ -89,7 +89,7 @@ SettingsMenuState::SettingsMenuState(std::shared_ptr<MenuContext>& menuContext)
             "Menu: ",
             context->font,
             [this]() {
-                settings.menu = ui.getKey();
+                settings.menu = ui.getKeyPressed();
             },
             ui.sfKeyToChar(settings.menu)
         )
@@ -104,7 +104,7 @@ SettingsMenuState::SettingsMenuState(std::shared_ptr<MenuContext>& menuContext)
         context->font,
         [this]() {
             //Save settings on here...
-            save.write(reinterpret_cast<char*>(&settings), sizeof(GameSettings), SaveDataType::SETTINGS);
+            saveHandler.write(reinterpret_cast<char*>(&settings), sizeof(GameSettings), SaveDataType::SETTINGS);
             shouldExit = true; }
     ));
 

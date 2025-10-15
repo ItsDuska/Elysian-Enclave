@@ -33,7 +33,7 @@ struct AnimationTile
 	uint16_t elapsedFrames;
 };
 
-struct EntityTile				// Oikea versio siit‰. Vanha poistetaan pian ja t‰‰ tulee sen tilalle
+struct EntityTile
 {
 	AnimationTile animation;			// Animaatio tavarat. Ei ole pakosti
 	uint16_t type;					// Esimerkkin‰ ovi, joka vie toiseen huoneeseen. 1 voi olla ovi, 2 kyltti ja jne...

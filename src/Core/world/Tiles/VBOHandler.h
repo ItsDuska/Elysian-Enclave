@@ -1,5 +1,5 @@
 #pragma once
-#include "../chunk/ChunkHandler.h"
+#include "Core/World/Generation/ChunkHandler.h"
 
 // Class for handleling vertex buffer object for static tiles in the editor & chunk.
 class VBOHandler

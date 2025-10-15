@@ -18,13 +18,6 @@ ComponentPool::ComponentPool(size_t elementsize)
     data = new char[elementSize * MAX_ENTITIES];
 }
 
-/*
-ComponentPool::~ComponentPool()
-{
-    delete[] data;
-}
-*/
-
 void ComponentPool::clean()
 {
     delete[] data;
@@ -40,10 +33,9 @@ bool ComponentPool::isNull()
     return (data == nullptr);
 }
 
-
 // ------------------------------------------------------------
 
-EntityID EntityManager::newEnity()
+EntityID EntityManager::newEntity()
 {
     if (!freeEntities.empty())
     {

@@ -100,7 +100,7 @@ void gui::UserInterface::handleEvent(sf::Event& event)
     }
 }
 
-const sf::Keyboard::Key gui::UserInterface::getKey() const
+const sf::Keyboard::Key gui::UserInterface::getKeyPressed() const
 {
     return eventInfo.key;
 }

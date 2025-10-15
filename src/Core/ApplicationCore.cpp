@@ -2,6 +2,8 @@
 #include "States/Menus/MainMenu/MainMenuState.h"
 #include <iostream>
 
+#include "States/Game/Fighting/FightingState.h"
+
 //#define MEASURE
 
 #ifdef MEASURE
@@ -12,13 +14,15 @@
 ApplicationCore::ApplicationCore()
 {
 	sf::VideoMode currentMode = sf::VideoMode::getDesktopMode();
-	//sf::VideoMode currentMode = sf::VideoMode::getFullscreenModes()[0];
-	window = std::make_unique<sf::RenderWindow>(currentMode, "Elysian Enclave", sf::Style::Fullscreen);
+	currentMode.height -= 10;
+	//window = std::make_unique<sf::RenderWindow>(currentMode, "Elysian Enclave", sf::Style::Fullscreen);
+	window = std::make_unique<sf::RenderWindow>(currentMode, "Elysian Enclave", sf::Style::Default);
 	window->setFramerateLimit(60u); // 60 default
 
 	sf::Vector2u uWindowSize = window->getSize();
 	sf::Vector2f windowSize(static_cast<float>(uWindowSize.x), static_cast<float>(uWindowSize.y));
-	states.addState(std::make_unique<MainMenuState>(&states, windowSize,*window), false);
+	states.addState(std::make_unique<MainMenuState>(&states, windowSize,*window), false); // main menu
+	//states.addState(std::make_unique<FightingState>(&states, windowSize, *window),false); // the exploration / fightin thingy
 }
 
 ApplicationCore::~ApplicationCore()

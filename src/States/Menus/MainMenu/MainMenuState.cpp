@@ -6,11 +6,11 @@
 #include "Helpers/EasingMath.h"
 #include "States/Menus/SavesMenu/SavesMenuState.h"
 #include "States/Menus/WorldCreationMenu/WorldCreationMenuState.h"
-#include "Resources/FontHandler.h"
+#include "Resources/Assets/Fonts/FontHandler.h"
 
 
 // The real deal oh my my.... :clueless:
-#include "States/Game/GameState.h"
+#include "States/Game/Exploration/GameState.h"
 
 
 static void testFunc()
@@ -119,9 +119,9 @@ void MainMenuState::initButtons(sf::RenderWindow& window)
 {
     std::string filepath = "assets\\fonts\\yoster.ttf";
 
-    Global::FontHandler::load();
-    Global::FontHandler::addFont(filepath, Global::FontHandler::NORMAL_FONT);
-    context->font = &Global::FontHandler::getFont(Global::FontHandler::NORMAL_FONT);
+    global::FontHandler::load();
+    global::FontHandler::addFont(filepath, global::FontHandler::NORMAL_FONT);
+    context->font = &global::FontHandler::getFont(global::FontHandler::NORMAL_FONT);
     
     const unsigned int NORMAL_FONT_SIZE = 50u;
     const float SCALE = std::min(context->windowSize.x, context->windowSize.y) / 800.0f;

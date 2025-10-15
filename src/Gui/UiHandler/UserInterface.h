@@ -18,7 +18,7 @@ namespace gui
 		void update();
 		void render(sf::RenderTarget& target);
 		void handleEvent(sf::Event& event);
-		const sf::Keyboard::Key getKey() const;
+		const sf::Keyboard::Key getKeyPressed() const;
 		const char* sfKeyToChar(sf::Keyboard::Key key);
 	private:
 		GuiEvent eventInfo;

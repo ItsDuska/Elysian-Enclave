@@ -16,8 +16,6 @@ private:
     static uint32_t counter;
 };
 
-//uint32_t EventIDGenerator::counter = 0u;
-
 
 class EventManager
 {
@@ -39,7 +37,8 @@ public:
     }
 
     template<typename EventType, typename Receiver>
-    void unsubscribe(Receiver* receiver) {
+    void unsubscribe(Receiver* receiver)
+    {
         uint32_t eventID = EventIDGenerator::getID<EventType>();
         auto& subscribers = subscribers_[eventID];
 

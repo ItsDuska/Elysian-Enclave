@@ -1,5 +1,5 @@
 #include "AnimationHandler.h"
-#include "../chunk/ChunkHandler.h"
+#include "Core/World/Generation/ChunkHandler.h"
 
 
 AnimationHandler::AnimationHandler(std::string& animationFileName, sf::Vector2f& spritePixelSize)

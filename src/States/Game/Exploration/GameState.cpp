@@ -1,19 +1,21 @@
 #include "GameState.h"
 #include <iostream>
 #include "Entities/BasicComponentData.h"
-#include "Entities/player/PlayerInput.h"
-#include "Entities/BasicRenderSystem.h"
-#include "Entities/MovementSystem.h"
-#include "Resources/TextureHandler.h"
-#include "Entities/AnimationSystem.h"
-#include "Resources/loaders/EntitySpriteSheetAnimationLoader.h"
+
+
+#include "Entities/Systems/PlayerInput.h"
+#include "Entities/Systems/BasicRenderSystem.h"
+#include "Entities/Systems/MovementSystem.h"
+#include "Resources/Assets/Textures/TextureHandler.h"
+#include "Entities/Systems/AnimationSystem.h"
+#include "Resources/Assets/Animations/EntitySpriteSheetAnimationLoader.h"
 
 
 GameWorldState::GameWorldState(StateManager* manager, sf::Vector2f& windowSize, sf::RenderWindow& window)
 	:stateManager(manager), windowSize(windowSize),systems(entityManager,eventManager)
 {
 	// setting texture manager...
-	Global::TextureHandler::load();
+	global::TextureHandler::load();
 	//Global::TextureHandler::add(TEMP_PLAYER_SPRITE_PATH, "Player");
 
 	const int TILE_SIZE = 12;
@@ -28,7 +30,7 @@ GameWorldState::GameWorldState(StateManager* manager, sf::Vector2f& windowSize, 
 
 	this->handler = std::make_unique<TileWorldHandler>(info);
 
-	playerID = entityManager.newEnity();
+	playerID = entityManager.newEntity();
 
 	EntityComponent::RigidBody* body = entityManager.addComponent<EntityComponent::RigidBody>(playerID);
 	body->maxVelocity = 3.3f;
@@ -46,7 +48,6 @@ GameWorldState::GameWorldState(StateManager* manager, sf::Vector2f& windowSize, 
 
 	EntityComponent::Animation* animation = entityManager.addComponent<EntityComponent::Animation>(playerID);
 
-	std::string TEMP_PLAYER_SPRITE_PATH = "assets/sprites/enTiTies/player/PlayerAnimations.png";
 	std::filesystem::path guhPath = "assets/sprites/enTiTies/player/PlayerAnimations.png";
 	loaders::loadAnimationFromSpriteSheet(entityManager, playerID, guhPath);
 	//Global::TextureHandler::add(TEMP_PLAYER_SPRITE_PATH, "Player");
@@ -65,7 +66,7 @@ GameWorldState::GameWorldState(StateManager* manager, sf::Vector2f& windowSize, 
 
 GameWorldState::~GameWorldState()
 {
-	Global::TextureHandler::shutDown();
+	global::TextureHandler::shutDown();
 }
 
 void GameWorldState::update(const float deltaTime)

@@ -1,5 +1,5 @@
 #include "VBOHandler.h"
-#include "../chunk/ChunkUtils.h"
+#include "Core/World/Generation/ChunkUtils.h"
 
 
 constexpr int MAX_BUFFER_COUNT = 9;

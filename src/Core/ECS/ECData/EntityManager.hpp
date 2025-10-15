@@ -29,7 +29,7 @@ private:
 class EntityManager
 {
 public:
-	EntityID newEnity();
+	EntityID newEntity();
 
 	template<typename Component>
 	Component* addComponent(EntityID id)

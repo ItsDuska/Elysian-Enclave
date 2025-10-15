@@ -39,7 +39,7 @@ private:
 	sf::RenderTexture renderTexture;
 	float elapsedTime = 1.0f;
 
-	SaveHandler save;
+	SaveHandler saveHandler;
 
 	GameSettings settings;
 	

@@ -1,5 +1,5 @@
 #include "Entity.h"
-#include "../chunk/ChunkHandler.h"
+#include "Core/World/Generation/ChunkHandler.h"
 
 EntityHandler::EntityHandler(std::string& filepath, sf::Vector2f& spritePixelSize)
 	: BaseAnimationHandler(filepath,spritePixelSize)

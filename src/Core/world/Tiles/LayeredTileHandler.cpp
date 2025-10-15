@@ -1,5 +1,6 @@
 #include "LayeredTileHandler.h"
-#include "../chunk/ChunkHandler.h"
+#include "Core/World/Generation/ChunkHandler.h"
+
 
 LayeredTileHandler::LayeredTileHandler(std::string& imageName, sf::Vector2f& spritePixelSize)
 {
